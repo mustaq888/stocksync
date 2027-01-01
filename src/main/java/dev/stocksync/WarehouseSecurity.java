@@ -36,7 +36,7 @@ class WarehouseSecurity {
     }
 
     @Bean
-    SecurityFilterChain warehouseApi(
+    SecurityFilterChain warehouseSecurityFilterChain(
             HttpSecurity http,
             @Value("${STOCKSYNC_BIND_ADDRESS:127.0.0.1}") String address,
             @Value("${STOCKSYNC_OPERATOR_PASSWORD:}") String password) throws Exception {
