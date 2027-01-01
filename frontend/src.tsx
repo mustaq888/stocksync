@@ -5,6 +5,7 @@ import './style.css';
 type Item={sku:string;label:string;quantity:number};
 type Movement={id:number;sku:string;delta:number;recordedAt:string};
 const demo = new URLSearchParams(location.search).get('demo') === '1';
+const hostedLogin = import.meta.env.VITE_REQUIRE_AUTH === 'true';
 const sampleItems: Item[] = [
   {sku:'BIN-104',label:'Stackable bin',quantity:24},
   {sku:'LBL-230',label:'Thermal labels',quantity:8},
@@ -29,7 +30,7 @@ function App(){
   const [items,setItems]=useState<Item[]>(demo ? sampleItems : []);
   const [history,setHistory]=useState<Movement[]>(demo ? sampleHistory : []);
   const [credentials,setCredentials]=useState('');
-  const [requiresLogin,setRequiresLogin]=useState(false);
+  const [requiresLogin,setRequiresLogin]=useState(!demo && hostedLogin);
   const [error,setError]=useState('');
   const [busy,setBusy]=useState(false);
   const [notice,setNotice]=useState('');
@@ -40,7 +41,7 @@ function App(){
   useEffect(()=>{
     const navigate=()=>setRoute(location.hash.slice(1)||'catalog');
     window.addEventListener('hashchange',navigate);
-    if (!demo) {
+    if (!demo && !hostedLogin) {
       refresh('').catch(e=>{
         if (e instanceof AuthorizationError) setRequiresLogin(true);
         else setError(e.message);
